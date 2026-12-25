@@ -1,0 +1,122 @@
+[
+ {
+  "question": "Doanh thu năm 2025 là bao nhiêu?",
+  "gold_sql": "SELECT SUM(rev) FROM g_lines"
+ },
+ {
+  "question": "doanh thu theo kênh",
+  "gold_sql": "SELECT channel, SUM(rev) FROM g_lines GROUP BY 1"
+ },
+ {
+  "question": "Doanh thu theo tháng",
+  "gold_sql": "SELECT m, SUM(rev) FROM g_lines GROUP BY 1"
+ },
+ {
+  "question": "Top 5 sản phẩm doanh thu cao nhất",
+  "gold_sql": "SELECT product_name, SUM(rev) r FROM g_lines GROUP BY 1 ORDER BY r DESC LIMIT 5"
+ },
+ {
+  "question": "Kênh nào có doanh thu cao nhất?",
+  "gold_sql": "SELECT channel, SUM(rev) r FROM g_lines GROUP BY 1 ORDER BY r DESC LIMIT 1"
+ },
+ {
+  "question": "Tỷ lệ hủy đơn theo phương thức thanh toán",
+  "gold_sql": "SELECT payment_method, AVG(status='cancelled') FROM g_orders GROUP BY 1"
+ },
+ {
+  "question": "ty le huy cua don COD",
+  "gold_sql": "SELECT AVG(status='cancelled') FROM g_orders WHERE payment_method='cod'"
+ },
+ {
+  "question": "Số đơn quý 2",
+  "gold_sql": "SELECT COUNT(*) FROM g_orders WHERE m BETWEEN 4 AND 6"
+ },
+ {
+  "question": "Lợi nhuận gộp theo danh mục trong 6 tháng đầu năm",
+  "gold_sql": "SELECT category, SUM(gp) FROM g_lines WHERE m<=6 GROUP BY 1"
+ },
+ {
+  "question": "Biên lợi nhuận gộp của ngành điện tử",
+  "gold_sql": "SELECT 1.0*SUM(gp)/SUM(rev) FROM g_lines WHERE category='Electronics'"
+ },
+ {
+  "question": "CAC theo kênh",
+  "gold_sql": "SELECT s.channel, 1.0*SUM(spend)/(SELECT COUNT(*) FROM g_cust c WHERE c.channel=s.channel) FROM g_spend s GROUP BY 1"
+ },
+ {
+  "question": "Khách mới từ affiliate tháng 3",
+  "gold_sql": "SELECT COUNT(*) FROM g_cust WHERE channel='affiliate' AND m=3"
+ },
+ {
+  "question": "So sánh doanh thu miền Bắc và miền Nam",
+  "gold_sql": "SELECT region, SUM(rev) FROM g_lines WHERE region IN ('North','South') GROUP BY 1"
+ },
+ {
+  "question": "Tăng trưởng doanh thu theo tháng",
+  "gold_sql": "WITH t AS (SELECT m, SUM(rev) r FROM g_lines GROUP BY 1) SELECT a.m, a.r, 1.0*a.r/b.r-1 FROM t a LEFT JOIN t b ON b.m=a.m-1"
+ },
+ {
+  "question": "Tỷ trọng doanh thu theo danh mục",
+  "gold_sql": "SELECT category, SUM(rev), 1.0*SUM(rev)/(SELECT SUM(rev) FROM g_lines) FROM g_lines GROUP BY 1"
+ },
+ {
+  "question": "Giá trị đơn trung bình theo vùng",
+  "gold_sql": "SELECT region, 1.0*SUM(rev)/COUNT(DISTINCT order_id) FROM g_lines GROUP BY 1"
+ },
+ {
+  "question": "Doanh thu từ tháng 3 đến tháng 5 của kênh organic",
+  "gold_sql": "SELECT SUM(rev) FROM g_lines WHERE channel='organic' AND m BETWEEN 3 AND 5"
+ },
+ {
+  "question": "Chi phí marketing từng tháng",
+  "gold_sql": "SELECT m, SUM(spend) FROM g_spend GROUP BY 1"
+ },
+ {
+  "question": "Tháng nào doanh thu thấp nhất?",
+  "gold_sql": "SELECT m, SUM(rev) r FROM g_lines GROUP BY 1 ORDER BY r LIMIT 1"
+ },
+ {
+  "question": "Doanh thu quý 4 theo vùng",
+  "gold_sql": "SELECT region, SUM(rev) FROM g_lines WHERE m>=10 GROUP BY 1"
+ },
+ {
+  "question": "Lợi nhuận tháng 5",
+  "gold_sql": null
+ },
+ {
+  "question": "Doanh thu năm 2024",
+  "gold_sql": null
+ },
+ {
+  "question": "ROAS theo kênh",
+  "gold_sql": null
+ },
+ {
+  "question": "Vì sao doanh thu tháng 6 giảm?",
+  "gold_sql": null
+ },
+ {
+  "question": "Doanh thu không tính COD",
+  "gold_sql": null
+ },
+ {
+  "question": "Chi phí marketing theo sản phẩm",
+  "gold_sql": null
+ },
+ {
+  "question": "Doanh thu tháng 13",
+  "gold_sql": null
+ },
+ {
+  "question": "Thời tiết hôm nay thế nào",
+  "gold_sql": null
+ },
+ {
+  "question": "Tồn kho theo sản phẩm",
+  "gold_sql": null
+ },
+ {
+  "question": "Dự báo doanh thu tháng 1 năm 2026",
+  "gold_sql": null
+ }
+]

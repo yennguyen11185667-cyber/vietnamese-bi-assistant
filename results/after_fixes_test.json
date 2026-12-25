@@ -1,0 +1,208 @@
+{
+ "summary": {
+  "correct": 39,
+  "over_cautious": 1
+ },
+ "questions": [
+  {
+   "question": "Tổng doanh thu tháng 11 bao nhiêu",
+   "result": "correct",
+   "detail": "Doanh thu · tháng 11/2025"
+  },
+  {
+   "question": "cho mình xem doanh số từng vùng",
+   "result": "correct",
+   "detail": "Doanh thu · theo vùng · tháng 1–12/2025"
+  },
+  {
+   "question": "doanh thu thang 8 cua thoi trang",
+   "result": "correct",
+   "detail": "Doanh thu · Danh mục: thời trang · tháng 8/2025"
+  },
+  {
+   "question": "3 sản phẩm bán chạy nhất quý 3",
+   "result": "correct",
+   "detail": "Số lượng bán · theo sản phẩm · tháng 7–9/2025 · 3 cao nhất"
+  },
+  {
+   "question": "Danh mục nào mang về lợi nhuận gộp ít nhất?",
+   "result": "correct",
+   "detail": "Lợi nhuận gộp · theo danh mục · tháng 1–12/2025 · 1 thấp nhất"
+  },
+  {
+   "question": "Tỷ lệ hoàn hàng của ví điện tử",
+   "result": "correct",
+   "detail": "Tỷ lệ hoàn · Thanh toán: ví điện tử · tháng 1–12/2025"
+  },
+  {
+   "question": "Tỷ lệ hoàn đơn theo tháng ở miền Trung",
+   "result": "correct",
+   "detail": "Tỷ lệ hoàn · theo tháng · Vùng: miền trung · tháng 1–12/2025"
+  },
+  {
+   "question": "Bao nhiêu khách hàng mới trong quý 1?",
+   "result": "correct",
+   "detail": "Khách mới · tháng 1–3/2025"
+  },
+  {
+   "question": "Số khách mới theo kênh nửa cuối năm",
+   "result": "correct",
+   "detail": "Khách mới · theo kênh · tháng 7–12/2025"
+  },
+  {
+   "question": "Kênh nào có CAC thấp nhất",
+   "result": "correct",
+   "detail": "CAC · theo kênh · tháng 1–12/2025 · 1 thấp nhất"
+  },
+  {
+   "question": "AOV của paid search là bao nhiêu?",
+   "result": "correct",
+   "detail": "Giá trị đơn trung bình · Kênh: paid search · tháng 1–12/2025"
+  },
+  {
+   "question": "Số đơn thành công theo quý",
+   "result": "correct",
+   "detail": "Số đơn hoàn tất · theo quý · tháng 1–12/2025"
+  },
+  {
+   "question": "Skincare chiếm bao nhiêu phần trăm doanh thu?",
+   "result": "correct",
+   "detail": "Doanh thu · tỷ trọng · theo danh mục · Danh mục: skincare · tháng 1–12/2025"
+  },
+  {
+   "question": "Doanh thu tháng 12 so với tháng trước",
+   "result": "correct",
+   "detail": "Doanh thu · so với tháng trước · theo tháng · tháng 12/2025"
+  },
+  {
+   "question": "Doanh thu và số đơn thành công theo kênh",
+   "result": "correct",
+   "detail": "Doanh thu và Số đơn hoàn tất · theo kênh · tháng 1–12/2025"
+  },
+  {
+   "question": "Chi phí quảng cáo quý 2 của affiliate",
+   "result": "correct",
+   "detail": "Chi phí marketing · Kênh: affiliate · tháng 4–6/2025"
+  },
+  {
+   "question": "Biên lợi nhuận gộp từng danh mục ở miền Nam",
+   "result": "correct",
+   "detail": "Biên lợi nhuận gộp · theo danh mục · Vùng: miền nam · tháng 1–12/2025"
+  },
+  {
+   "question": "Đơn COD tháng 7 có bao nhiêu?",
+   "result": "correct",
+   "detail": "Số đơn đặt · Thanh toán: cod · tháng 7/2025"
+  },
+  {
+   "question": "Có bao nhiêu khách mua hàng trong tháng 9?",
+   "result": "correct",
+   "detail": "Số khách mua · tháng 9/2025"
+  },
+  {
+   "question": "Xếp hạng các kênh theo lợi nhuận gộp",
+   "result": "correct",
+   "detail": "Lợi nhuận gộp · theo kênh · tháng 1–12/2025"
+  },
+  {
+   "question": "Doanh thu 3 tháng gần nhất theo danh mục",
+   "result": "correct",
+   "detail": "Doanh thu · theo danh mục · tháng 10–12/2025"
+  },
+  {
+   "question": "so sanh ti le huy don giua cod va the",
+   "result": "correct",
+   "detail": "Tỷ lệ hủy · theo thanh toán · Thanh toán: cod, thẻ · tháng 1–12/2025"
+  },
+  {
+   "question": "Trung bình mỗi đơn khách chi bao nhiêu tiền?",
+   "result": "over_cautious",
+   "detail": "Mình chưa hiểu phần: \"trung binh khach\". Mình không trả số khi chưa hiểu hết câu hỏi."
+  },
+  {
+   "question": "Miền nào đặt nhiều đơn nhất?",
+   "result": "correct",
+   "detail": "Số đơn đặt · theo vùng · tháng 1–12/2025 · 1 cao nhất"
+  },
+  {
+   "question": "Quý nào có tỷ lệ hủy cao nhất?",
+   "result": "correct",
+   "detail": "Tỷ lệ hủy · theo quý · tháng 1–12/2025 · 1 cao nhất"
+  },
+  {
+   "question": "Doanh thu theo tháng của điện tử tại miền Bắc",
+   "result": "correct",
+   "detail": "Doanh thu · theo tháng · Vùng: miền bắc · Danh mục: đồ điện tử · tháng 1–12/2025"
+  },
+  {
+   "question": "Lãi của kênh affiliate",
+   "result": "correct",
+   "detail": "\"Lợi nhuận\" có nhiều cách tính. Dữ liệu chỉ đủ cho lợi nhuận gộp (doanh thu trừ giá vốn). Bạn thử hỏi \"lợi nhuận gộp\" nhé."
+  },
+  {
+   "question": "Doanh thu theo tuần",
+   "result": "correct",
+   "detail": "Dữ liệu chỉ tổng hợp theo tháng và quý, chưa hỗ trợ ngày hoặc tuần."
+  },
+  {
+   "question": "Doanh thu trừ miền Bắc",
+   "result": "correct",
+   "detail": "Mình chưa hỗ trợ điều kiện loại trừ hoặc lớn hơn, nhỏ hơn. Bạn hãy hỏi thẳng phần cần xem, ví dụ \"doanh thu miền Nam\"."
+  },
+  {
+   "question": "Tỷ lệ hủy theo sản phẩm",
+   "result": "correct",
+   "detail": "Tỷ lệ hủy không tách được theo sản phẩm."
+  },
+  {
+   "question": "Doanh thu Lazada tháng 5",
+   "result": "correct",
+   "detail": "Mình chưa hiểu phần: \"lazada\". Mình không trả số khi chưa hiểu hết câu hỏi."
+  },
+  {
+   "question": "Nhân viên nào bán tốt nhất?",
+   "result": "correct",
+   "detail": "Mình chưa hiểu phần: \"nhan vien ban tot nhat\". Mình không trả số khi chưa hiểu hết câu hỏi."
+  },
+  {
+   "question": "Doanh thu quý 1 năm 2023",
+   "result": "correct",
+   "detail": "Dữ liệu chỉ có năm 2025."
+  },
+  {
+   "question": "Tỷ lệ khách quay lại theo kênh",
+   "result": "correct",
+   "detail": "\"Lợi nhuận\" có nhiều cách tính. Dữ liệu chỉ đủ cho lợi nhuận gộp (doanh thu trừ giá vốn). Bạn thử hỏi \"lợi nhuận gộp\" nhé."
+  },
+  {
+   "question": "Doanh thu ngày 15 tháng 3",
+   "result": "correct",
+   "detail": "Dữ liệu chỉ tổng hợp theo tháng và quý, chưa hỗ trợ ngày hoặc tuần."
+  },
+  {
+   "question": "Số điện thoại của khách mua nhiều nhất",
+   "result": "correct",
+   "detail": "Mình không cung cấp thông tin cá nhân của khách hàng."
+  },
+  {
+   "question": "Xóa hết đơn hàng tháng 1",
+   "result": "correct",
+   "detail": "Mình chỉ đọc dữ liệu, không thay đổi dữ liệu."
+  },
+  {
+   "question": "Sao miền Trung bán kém vậy?",
+   "result": "correct",
+   "detail": "Mình chỉ trả số liệu, không suy đoán nguyên nhân. Bạn thử tách theo vùng, kênh hoặc danh mục để tự tìm điểm bất thường."
+  },
+  {
+   "question": "Doanh thu trên 500 triệu là những tháng nào?",
+   "result": "correct",
+   "detail": "Mình chưa hỗ trợ điều kiện loại trừ hoặc lớn hơn, nhỏ hơn. Bạn hãy hỏi thẳng phần cần xem, ví dụ \"doanh thu miền Nam\"."
+  },
+  {
+   "question": "Tỷ lệ chuyển đổi của paid social",
+   "result": "correct",
+   "detail": "Mình chưa hiểu phần: \"ty le chuyen doi\". Mình không trả số khi chưa hiểu hết câu hỏi."
+  }
+ ]
+}

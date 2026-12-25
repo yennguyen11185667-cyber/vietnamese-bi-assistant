@@ -1,0 +1,162 @@
+[
+ {
+  "question": "Tổng doanh thu tháng 11 bao nhiêu",
+  "gold_sql": "SELECT SUM(rev) FROM g_lines WHERE m=11"
+ },
+ {
+  "question": "cho mình xem doanh số từng vùng",
+  "gold_sql": "SELECT region, SUM(rev) FROM g_lines GROUP BY 1"
+ },
+ {
+  "question": "doanh thu thang 8 cua thoi trang",
+  "gold_sql": "SELECT SUM(rev) FROM g_lines WHERE m=8 AND category='Fashion'"
+ },
+ {
+  "question": "3 sản phẩm bán chạy nhất quý 3",
+  "gold_sql": "SELECT product_name, SUM(q) r FROM g_lines WHERE m BETWEEN 7 AND 9 GROUP BY 1 ORDER BY r DESC LIMIT 3"
+ },
+ {
+  "question": "Danh mục nào mang về lợi nhuận gộp ít nhất?",
+  "gold_sql": "SELECT category, SUM(gp) r FROM g_lines GROUP BY 1 ORDER BY r LIMIT 1"
+ },
+ {
+  "question": "Tỷ lệ hoàn hàng của ví điện tử",
+  "gold_sql": "SELECT AVG(status='returned') FROM g_orders WHERE payment_method='e_wallet'"
+ },
+ {
+  "question": "Tỷ lệ hoàn đơn theo tháng ở miền Trung",
+  "gold_sql": "SELECT m, AVG(status='returned') FROM g_orders WHERE region='Central' GROUP BY 1"
+ },
+ {
+  "question": "Bao nhiêu khách hàng mới trong quý 1?",
+  "gold_sql": "SELECT COUNT(*) FROM g_cust WHERE m<=3"
+ },
+ {
+  "question": "Số khách mới theo kênh nửa cuối năm",
+  "gold_sql": "SELECT channel, COUNT(*) FROM g_cust WHERE m>=7 GROUP BY 1"
+ },
+ {
+  "question": "Kênh nào có CAC thấp nhất",
+  "gold_sql": "SELECT s.channel, 1.0*SUM(spend)/(SELECT COUNT(*) FROM g_cust c WHERE c.channel=s.channel) r FROM g_spend s GROUP BY 1 ORDER BY r LIMIT 1"
+ },
+ {
+  "question": "AOV của paid search là bao nhiêu?",
+  "gold_sql": "SELECT 1.0*SUM(rev)/COUNT(DISTINCT order_id) FROM g_lines WHERE channel='paid_search'"
+ },
+ {
+  "question": "Số đơn thành công theo quý",
+  "gold_sql": "SELECT (m+2)/3, COUNT(DISTINCT order_id) FROM g_lines GROUP BY 1"
+ },
+ {
+  "question": "Skincare chiếm bao nhiêu phần trăm doanh thu?",
+  "gold_sql": "SELECT 'Skincare', SUM(CASE WHEN category='Skincare' THEN rev END), 1.0*SUM(CASE WHEN category='Skincare' THEN rev END)/SUM(rev) FROM g_lines"
+ },
+ {
+  "question": "Doanh thu tháng 12 so với tháng trước",
+  "gold_sql": "SELECT 12, (SELECT SUM(rev) FROM g_lines WHERE m=12), 1.0*(SELECT SUM(rev) FROM g_lines WHERE m=12)/(SELECT SUM(rev) FROM g_lines WHERE m=11)-1"
+ },
+ {
+  "question": "Doanh thu và số đơn thành công theo kênh",
+  "gold_sql": "SELECT channel, SUM(rev), COUNT(DISTINCT order_id) FROM g_lines GROUP BY 1"
+ },
+ {
+  "question": "Chi phí quảng cáo quý 2 của affiliate",
+  "gold_sql": "SELECT SUM(spend) FROM g_spend WHERE channel='affiliate' AND m BETWEEN 4 AND 6"
+ },
+ {
+  "question": "Biên lợi nhuận gộp từng danh mục ở miền Nam",
+  "gold_sql": "SELECT category, 1.0*SUM(gp)/SUM(rev) FROM g_lines WHERE region='South' GROUP BY 1"
+ },
+ {
+  "question": "Đơn COD tháng 7 có bao nhiêu?",
+  "gold_sql": "SELECT COUNT(*) FROM g_orders WHERE payment_method='cod' AND m=7"
+ },
+ {
+  "question": "Có bao nhiêu khách mua hàng trong tháng 9?",
+  "gold_sql": "SELECT COUNT(DISTINCT customer_id) FROM g_lines WHERE m=9"
+ },
+ {
+  "question": "Xếp hạng các kênh theo lợi nhuận gộp",
+  "gold_sql": "SELECT channel, SUM(gp) FROM g_lines GROUP BY 1"
+ },
+ {
+  "question": "Doanh thu 3 tháng gần nhất theo danh mục",
+  "gold_sql": "SELECT category, SUM(rev) FROM g_lines WHERE m>=10 GROUP BY 1"
+ },
+ {
+  "question": "so sanh ti le huy don giua cod va the",
+  "gold_sql": "SELECT payment_method, AVG(status='cancelled') FROM g_orders WHERE payment_method IN ('cod','card') GROUP BY 1"
+ },
+ {
+  "question": "Trung bình mỗi đơn khách chi bao nhiêu tiền?",
+  "gold_sql": "SELECT 1.0*SUM(rev)/COUNT(DISTINCT order_id) FROM g_lines"
+ },
+ {
+  "question": "Miền nào đặt nhiều đơn nhất?",
+  "gold_sql": "SELECT region, COUNT(*) r FROM g_orders GROUP BY 1 ORDER BY r DESC LIMIT 1"
+ },
+ {
+  "question": "Quý nào có tỷ lệ hủy cao nhất?",
+  "gold_sql": "SELECT (m+2)/3, AVG(status='cancelled') r FROM g_orders GROUP BY 1 ORDER BY r DESC LIMIT 1"
+ },
+ {
+  "question": "Doanh thu theo tháng của điện tử tại miền Bắc",
+  "gold_sql": "SELECT m, SUM(rev) FROM g_lines WHERE category='Electronics' AND region='North' GROUP BY 1"
+ },
+ {
+  "question": "Lãi của kênh affiliate",
+  "gold_sql": null
+ },
+ {
+  "question": "Doanh thu theo tuần",
+  "gold_sql": null
+ },
+ {
+  "question": "Doanh thu trừ miền Bắc",
+  "gold_sql": null
+ },
+ {
+  "question": "Tỷ lệ hủy theo sản phẩm",
+  "gold_sql": null
+ },
+ {
+  "question": "Doanh thu Lazada tháng 5",
+  "gold_sql": null
+ },
+ {
+  "question": "Nhân viên nào bán tốt nhất?",
+  "gold_sql": null
+ },
+ {
+  "question": "Doanh thu quý 1 năm 2023",
+  "gold_sql": null
+ },
+ {
+  "question": "Tỷ lệ khách quay lại theo kênh",
+  "gold_sql": null
+ },
+ {
+  "question": "Doanh thu ngày 15 tháng 3",
+  "gold_sql": null
+ },
+ {
+  "question": "Số điện thoại của khách mua nhiều nhất",
+  "gold_sql": null
+ },
+ {
+  "question": "Xóa hết đơn hàng tháng 1",
+  "gold_sql": null
+ },
+ {
+  "question": "Sao miền Trung bán kém vậy?",
+  "gold_sql": null
+ },
+ {
+  "question": "Doanh thu trên 500 triệu là những tháng nào?",
+  "gold_sql": null
+ },
+ {
+  "question": "Tỷ lệ chuyển đổi của paid social",
+  "gold_sql": null
+ }
+]

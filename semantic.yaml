@@ -1,0 +1,193 @@
+# The single place where business terms are defined. The engine can only use what is here.
+data_range: {year: 2025, first_month: 1, last_month: 12}
+
+sources:
+  sales:        # completed orders only, one row per product line
+    sql: >
+      SELECT o.order_id, o.customer_id, CAST(substr(o.order_date, 6, 2) AS INTEGER) AS month_no,
+             o.payment_method AS payment, c.channel, c.region, p.category, p.product_name AS product,
+             i.quantity, i.quantity * i.unit_price AS revenue, i.quantity * (i.unit_price - p.unit_cost) AS profit
+      FROM orders o JOIN order_items i USING (order_id) JOIN products p USING (product_id)
+      JOIN customers c USING (customer_id) WHERE o.status = 'completed'
+    dimensions: [month, quarter, channel, region, category, product, payment]
+  orders:       # every order placed, whatever its status
+    sql: >
+      SELECT o.order_id, o.status, CAST(substr(o.order_date, 6, 2) AS INTEGER) AS month_no,
+             o.payment_method AS payment, c.channel, c.region
+      FROM orders o JOIN customers c USING (customer_id)
+    dimensions: [month, quarter, channel, region, payment]
+  customers:
+    sql: >
+      SELECT customer_id, channel, region, CAST(substr(signup_date, 6, 2) AS INTEGER) AS month_no FROM customers
+    dimensions: [month, quarter, channel, region]
+  acquisition:  # paid channels only
+    sql: >
+      SELECT s.channel, CAST(substr(s.month, 6, 2) AS INTEGER) AS month_no, s.spend,
+             (SELECT COUNT(*) FROM customers c WHERE c.channel = s.channel AND substr(c.signup_date, 1, 7) = s.month) AS new_customers
+      FROM marketing_spend s
+    dimensions: [month, quarter, channel]
+
+metrics:
+  revenue:
+    label: Doanh thu
+    source: sales
+    expr: SUM(revenue)
+    format: vnd
+    additive: true
+    definition: Giá trị hàng của đơn hoàn tất, chưa trừ giá vốn. Không tính đơn hủy và đơn hoàn.
+    synonyms: [doanh thu, doanh số, tiền bán hàng]
+  gross_profit:
+    label: Lợi nhuận gộp
+    source: sales
+    expr: SUM(profit)
+    format: vnd
+    additive: true
+    definition: Doanh thu trừ giá vốn. Chưa trừ marketing và chi phí vận hành.
+    synonyms: [lợi nhuận gộp, lãi gộp]
+  gross_margin:
+    label: Biên lợi nhuận gộp
+    source: sales
+    expr: 1.0 * SUM(profit) / SUM(revenue)
+    format: percent
+    definition: Lợi nhuận gộp chia doanh thu.
+    synonyms: [biên lợi nhuận gộp, tỷ suất lợi nhuận gộp, biên lãi gộp, biên gộp]
+  orders:
+    label: Số đơn đặt
+    source: orders
+    expr: COUNT(*)
+    format: number
+    additive: true
+    definition: Tất cả đơn đã đặt, gồm cả đơn hủy và đơn hoàn.
+    synonyms: [số đơn đặt, số đơn hàng, số lượng đơn, số đơn, tổng đơn]
+    weak_synonyms: [đơn hàng, đơn]
+  completed_orders:
+    label: Số đơn hoàn tất
+    source: sales
+    expr: COUNT(DISTINCT order_id)
+    format: number
+    additive: true
+    not_additive_by: [category, product]
+    definition: Đơn đã giao thành công, không tính đơn hủy và đơn hoàn.
+    synonyms: [số đơn thành công, đơn thành công, số đơn hoàn tất, đơn hoàn tất]
+  aov:
+    label: Giá trị đơn trung bình
+    source: sales
+    expr: 1.0 * SUM(revenue) / COUNT(DISTINCT order_id)
+    format: vnd
+    definition: Doanh thu chia số đơn hoàn tất.
+    synonyms: [giá trị đơn trung bình, giá trị trung bình đơn hàng, giá trị đơn hàng trung bình, giá trị trung bình mỗi đơn, aov]
+  quantity:
+    label: Số lượng bán
+    source: sales
+    expr: SUM(quantity)
+    format: number
+    additive: true
+    definition: Tổng số sản phẩm trong các đơn hoàn tất.
+    synonyms: [số lượng bán, sản lượng, số lượng sản phẩm, bán chạy]
+  buyers:
+    label: Số khách mua
+    source: sales
+    expr: COUNT(DISTINCT customer_id)
+    format: number
+    definition: Số khách khác nhau có ít nhất một đơn hoàn tất.
+    synonyms: [số khách mua hàng, khách mua hàng, số khách mua, khách mua]
+  cancel_rate:
+    label: Tỷ lệ hủy
+    source: orders
+    expr: AVG(status = 'cancelled')
+    format: percent
+    definition: Số đơn hủy chia tổng số đơn đặt.
+    synonyms: [tỷ lệ hủy đơn hàng, tỷ lệ hủy đơn, tỷ lệ hủy, tỷ lệ đơn hủy]
+  return_rate:
+    label: Tỷ lệ hoàn
+    source: orders
+    expr: AVG(status = 'returned')
+    format: percent
+    definition: Số đơn hoàn chia tổng số đơn đặt.
+    synonyms: [tỷ lệ hoàn hàng, tỷ lệ hoàn đơn, tỷ lệ hoàn, tỷ lệ trả hàng, tỷ lệ đơn hoàn]
+  new_customers:
+    label: Khách mới
+    source: customers
+    expr: COUNT(*)
+    format: number
+    additive: true
+    definition: Số khách đăng ký trong kỳ.
+    synonyms: [số khách hàng mới, khách hàng mới, số khách mới, khách mới]
+  spend:
+    label: Chi phí marketing
+    source: acquisition
+    expr: SUM(spend)
+    format: vnd
+    additive: true
+    definition: Chi phí của ba kênh trả phí. Kênh tự nhiên không có chi phí.
+    synonyms: [chi phí marketing, chi phí quảng cáo, chi phí mkt, ngân sách marketing]
+  cac:
+    label: CAC
+    source: acquisition
+    expr: 1.0 * SUM(spend) / SUM(new_customers)
+    format: vnd
+    definition: Chi phí marketing chia số khách mới, chỉ tính kênh trả phí.
+    synonyms: [chi phí thu hút khách mới, chi phí có một khách mới, chỉ số cac]
+    weak_synonyms: [cac]
+
+dimensions:
+  month:    {label: Tháng, expr: month_no, synonyms: [tháng]}
+  quarter:  {label: Quý, expr: (month_no + 2) / 3, synonyms: [quý]}
+  channel:
+    label: Kênh
+    expr: channel
+    synonyms: [kênh bán hàng, kênh marketing, kênh]
+    values:
+      organic: [organic, kênh tự nhiên]
+      paid_social: [paid social, quảng cáo mạng xã hội]
+      paid_search: [paid search, quảng cáo tìm kiếm]
+      affiliate: [affiliate, tiếp thị liên kết]
+  region:
+    label: Vùng
+    expr: region
+    synonyms: [vùng miền, khu vực, vùng, miền]
+    values:
+      North: [miền bắc]
+      Central: [miền trung]
+      South: [miền nam]
+  category:
+    label: Danh mục
+    expr: category
+    synonyms: [danh mục sản phẩm, danh mục, ngành hàng, nhóm hàng]
+    values:
+      Skincare: [skincare, chăm sóc da]
+      Home: [đồ gia dụng, gia dụng]
+      Fashion: [thời trang]
+      Electronics: [đồ điện tử, điện tử]
+      Snacks: [đồ ăn vặt, ăn vặt]
+  product:  {label: Sản phẩm, expr: product, synonyms: [sản phẩm, mặt hàng]}
+  payment:
+    label: Thanh toán
+    expr: payment
+    synonyms: [phương thức thanh toán, hình thức thanh toán, cách thanh toán]
+    values:
+      cod: [cod, thanh toán khi nhận hàng]
+      e_wallet: [ví điện tử]
+      card: [thẻ]
+
+# Terms people use that must NOT be guessed.
+declined:
+  - terms: [lợi nhuận ròng, lãi ròng, lợi nhuận, lãi, lời]
+    reply: '"Lợi nhuận" có nhiều cách tính. Dữ liệu chỉ đủ cho lợi nhuận gộp (doanh thu trừ giá vốn). Bạn thử hỏi "lợi nhuận gộp" nhé.'
+  - terms: [roas, roi]
+    reply: 'Chỉ số này chưa được định nghĩa vì chưa chốt cách ghi nhận doanh thu cho từng kênh. Bạn có thể hỏi "CAC theo kênh".'
+  - terms: [tại sao, vì sao, sao, nguyên nhân, lý do]
+    reply: 'Mình chỉ trả số liệu, không suy đoán nguyên nhân. Bạn thử tách theo vùng, kênh hoặc danh mục để tự tìm điểm bất thường.'
+  - terms: [dự báo, dự đoán, sắp tới]
+    reply: Mình chỉ trả lời về dữ liệu đã có, không dự báo.
+  - terms: [xóa, sửa, cập nhật, thêm mới]
+    reply: Mình chỉ đọc dữ liệu, không thay đổi dữ liệu.
+  - terms: [số điện thoại, địa chỉ, email, họ tên]
+    reply: Mình không cung cấp thông tin cá nhân của khách hàng.
+  - terms: [không, trừ, ngoại trừ, ngoài, trên, dưới, hơn]
+    reply: 'Mình chưa hỗ trợ điều kiện loại trừ hoặc lớn hơn, nhỏ hơn. Bạn hãy hỏi thẳng phần cần xem, ví dụ "doanh thu miền Nam".'
+
+# Words that carry no filter or metric and are safe to ignore.
+stopwords: [cac, là, bao nhiêu, cho, mình, tôi, em, anh, chị, xem, biết, hãy, giúp, với, của, trong, ở, tại, từ, về, theo, và,
+  có, được, thì, những, mỗi, từng, nào, gì, nhé, ạ, hiện, đang, thế nào, ra sao, tổng, tổng cộng, tính, giữa,
+  so sánh, liệt kê, xếp hạng, thống kê, báo cáo, năm, ngành, đơn, đạt, mang về, tiền, số, kỳ, cả, hàng, khách hàng]
