@@ -4,7 +4,7 @@
 
 This assistant answers business questions typed in Vietnamese, with or without accents. It shows the number, the definition and the SQL. **If any word of the question is not understood, it says so instead of guessing.**
 
-**Live demo:** https://YOUR_USERNAME.github.io/vietnamese-bi-assistant/ (runs fully in the browser: no server, no API key)
+**Live demo:** https://yennguyen11185667-cyber.github.io/vietnamese-bi-assistant/ (runs fully in the browser: no server, no API key)
 
 ![Demo](images/demo.png)
 
